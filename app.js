@@ -38,7 +38,7 @@ function diary() {
 // ---------------- Listening model (runs on this phone) ----------------
 let ready = false;
 const pending = new Map(); let reqId = 0;
-const worker = new Worker('worker.js', { type: 'module' });
+const worker = new Worker('worker.js?v=3', { type: 'module' });
 worker.onmessage = e => {
   const m = e.data;
   if (m.type === 'progress') {
