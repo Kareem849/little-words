@@ -1,7 +1,7 @@
 // Little Words offline cache. Stores the app files and libraries on this phone.
 // The speech model is cached separately by the listening library.
-const CACHE = 'little-words-v1';
-const SHELL = ['./', 'index.html', 'app.js', 'art.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'little-words-v2';
+const SHELL = ['./', 'index.html', 'app.js', 'art.js', 'lexicon.js', 'worker.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('little-words-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

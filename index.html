@@ -77,8 +77,9 @@ label{display:block;font-weight:600;margin:12px 0 6px}
     <div class="burst" id="burst"></div>
   </div>
   <button class="btn big block" id="listenBtn">What did baby say?</button>
-  <p class="hint muted" id="hint">Hold the phone near your little one, then tap.</p>
-  <div class="recent"><h2>Tap a word to hear it</h2><div class="chips" id="quick"></div></div>
+  <p class="hint muted" id="hint">Hold the phone near your little one, tap, and let them talk.</p>
+  <div class="load" id="load"><span id="loadText">Getting my ears ready (first time only)…</span><div class="bar"><i id="loadBar"></i></div></div>
+  <div class="recent"><h2>Words I heard</h2><div class="chips" id="quick"></div></div>
 </section>
 
 <style>
@@ -114,27 +115,24 @@ label{display:block;font-weight:600;margin:12px 0 6px}
 .recbtn{width:72px;height:72px;border-radius:50%;background:var(--berry);display:grid;place-items:center;box-shadow:0 5px 0 var(--berry2);flex:none}
 .recbtn svg{width:30px;height:30px;fill:#fff}
 .recbtn.rec{background:var(--mint);box-shadow:0 5px 0 #34a87d;animation:pulse 1s infinite}
-.preview{display:flex;align-items:center;gap:12px;margin-top:12px}
-.preview svg{width:80px;height:80px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.grid button{background:#fff;border-radius:18px;padding:8px 4px;box-shadow:0 3px 0 var(--line);font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px}
+.grid svg{width:54px;height:54px}
+.load{background:#fff;border-radius:16px;padding:10px 14px;margin-top:10px;font-size:14px}
+.load .bar{height:8px;background:#f3e3d8;border-radius:8px;overflow:hidden;margin-top:6px}
+.load .bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .3s}
 </style>
 <!-- WORDS -->
 <section class="view" id="v-words">
-  <div class="top"><h1>Word diary</h1><button class="btn" id="addBtn">+ New word</button></div>
+  <div class="top"><h1>Word diary</h1></div>
   <p class="muted" id="wordCount"></p>
   <div class="list" id="wordList"></div>
 </section>
-<div class="sheet" id="addSheet"><div class="panel">
-  <h2 id="addTitle">New word</h2>
-  <label>1. Record baby saying it (or say it like baby does)</label>
-  <div class="recbox"><button class="recbtn" id="recBtn" aria-label="Record"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg></button><span class="muted" id="recState">Tap to record, it stops by itself.</span></div>
-  <label for="fSound">2. How baby says it</label>
-  <input type="text" id="fSound" placeholder="wawa" autocomplete="off" autocapitalize="off">
-  <label for="fMeaning">3. What it means</label>
-  <input type="text" id="fMeaning" placeholder="water" autocomplete="off" autocapitalize="off">
-  <div class="preview" id="preview"></div>
-  <label for="fDate">First said on</label>
-  <input type="date" id="fDate">
-  <div class="row"><button class="btn soft" id="addCancel">Cancel</button><button class="btn" id="addSave">Save word</button></div>
+<div class="sheet" id="pickSheet"><div class="panel">
+  <h2>What did baby mean?</h2>
+  <p class="muted" style="margin:0 0 10px">Tap the picture. I'll remember it for next time.</p>
+  <div class="grid" id="pickGrid"></div>
+  <div class="row"><button class="btn soft" data-a="close">Cancel</button></div>
 </div></div>
 
 <style>
@@ -175,7 +173,7 @@ label{display:block;font-weight:600;margin:12px 0 6px}
   <div class="gap"></div>
   <div class="card">
     <h2>Private by design</h2>
-    <p>Every recording, word and photo stays on this phone. Nothing is uploaded, there is no account, and no AI service hears your baby. Matching baby's sounds happens right here on the phone.</p>
+    <p>Every recording and word stays on this phone. Nothing is uploaded and there is no account. The listening model is downloaded once and then runs right here on the phone, so no AI service ever hears your baby.</p>
     <div id="delWrap"><button class="btn soft" id="delAll">Delete everything</button></div>
   </div>
 </section>
@@ -201,7 +199,7 @@ label{display:block;font-weight:600;margin:12px 0 6px}
 <div class="onb" id="onb"><div class="inner">
   <div id="onbBaby"></div>
   <h1>Hi! I'm here to learn your baby's words.</h1>
-  <p class="muted">Record the funny little words, and I'll remember what they mean. Everything stays on this phone.</p>
+  <p class="muted">Hold me near your little one when they talk, and I'll tell you what they're saying. Everything stays on this phone.</p>
   <form id="onbForm">
     <label for="oName">Baby's name</label><input type="text" id="oName" placeholder="Lina" required autocomplete="off">
     <label for="oBirth">Birthday</label><input type="date" id="oBirth" required>
@@ -210,6 +208,7 @@ label{display:block;font-weight:600;margin:12px 0 6px}
 </div></div>
 
 <script src="art.js"></script>
+<script src="lexicon.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
